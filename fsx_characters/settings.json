@@ -1,0 +1,80 @@
+{
+  "label": "Characters",
+  "groups": [
+    {
+      "label": "Scene",
+      "settings": [
+        {"key": "scene.name", "type": "text", "default": "airport", "max": 32, "label": "Scene"},
+        {"key": "scene.together", "type": "boolean", "default": true, "player": true, "label": "Show all characters together"},
+        {"key": "scene.gap", "type": "number", "default": 4.5, "min": 1, "max": 10, "step": 0.5, "label": "Metres between characters"},
+        {"key": "scene.hour", "type": "number", "default": -1, "min": -1, "max": 23, "step": 1, "integer": true, "label": "Hour", "help": "-1 uses the hour of the scene."},
+        {"key": "scene.weather", "type": "select", "default": "SCENE", "options": [{"value": "SCENE", "label": "Of the scene"}, {"value": "EXTRASUNNY", "label": "Sunny"}, {"value": "CLEAR", "label": "Clear"}, {"value": "CLOUDS", "label": "Clouds"}, {"value": "OVERCAST", "label": "Overcast"}, {"value": "FOGGY", "label": "Fog"}, {"value": "RAIN", "label": "Rain"}, {"value": "THUNDER", "label": "Thunder"}, {"value": "XMAS", "label": "Snow"}], "label": "Weather"}
+      ]
+    },
+    {
+      "label": "Cards",
+      "settings": [
+        {"key": "cards.job", "type": "boolean", "default": true, "label": "Job"},
+        {"key": "cards.playtime", "type": "boolean", "default": true, "label": "Time played"},
+        {"key": "cards.lastPlayed", "type": "boolean", "default": true, "label": "Last played"},
+        {"key": "cards.birthDate", "type": "boolean", "default": true, "label": "Birth date"},
+        {"key": "cards.nationality", "type": "boolean", "default": false, "label": "Nationality"},
+        {"key": "cards.height", "type": "boolean", "default": false, "label": "Height"},
+        {"key": "cards.locked", "type": "number", "default": 0, "min": 0, "max": 8, "step": 1, "integer": true, "label": "Locked slots shown"}
+      ]
+    },
+    {
+      "label": "Characters",
+      "settings": [
+        {"key": "characters.slots", "type": "number", "default": 4, "min": 1, "max": 16, "step": 1, "integer": true, "label": "Characters of each player"},
+        {"key": "characters.delete", "type": "boolean", "default": true, "label": "Players can delete characters"},
+        {"key": "form.minAge", "type": "number", "default": 18, "min": 0, "max": 150, "step": 1, "integer": true, "label": "Youngest age"},
+        {"key": "form.maxAge", "type": "number", "default": 100, "min": 0, "max": 150, "step": 1, "integer": true, "label": "Oldest age"},
+        {"key": "form.nationality", "type": "boolean", "default": true, "label": "Ask for the nationality"},
+        {"key": "form.height", "type": "boolean", "default": true, "label": "Ask for the height"},
+        {"key": "look.editor", "type": "boolean", "default": true, "label": "New characters choose a body and an outfit"},
+        {"key": "look.keepClothes", "type": "boolean", "default": true, "label": "Come back in the same clothes"}
+      ]
+    },
+    {
+      "label": "Spawn",
+      "settings": [
+        {"key": "spawn.choose", "type": "boolean", "default": true, "label": "Players choose where they appear"},
+        {"key": "spawn.last", "type": "boolean", "default": true, "label": "Offer the last place"},
+        {"key": "spawn.downed", "type": "boolean", "default": true, "label": "Downed characters return to their last place"},
+        {"key": "spawn.recent", "type": "number", "default": 0, "min": 0, "max": 1440, "step": 1, "integer": true, "unit": "min", "label": "Straight to the last place after leaving"},
+        {"key": "spawn.newcomers", "type": "select", "default": "first", "options": [{"value": "first", "label": "The first place"}, {"value": "choose", "label": "They choose"}], "label": "New characters"},
+        {"key": "spawn.first", "type": "text", "default": "airport", "max": 32, "label": "First place"},
+        {"key": "spawn.seconds", "type": "number", "default": 120, "min": 15, "max": 600, "step": 5, "integer": true, "unit": "s", "label": "Time to choose"}
+      ]
+    },
+    {
+      "label": "Back to the characters",
+      "settings": [
+        {"key": "relog.enabled", "type": "boolean", "default": true, "label": "Command for players"},
+        {"key": "relog.wait", "type": "number", "default": 5, "min": 0, "max": 120, "step": 1, "integer": true, "unit": "s", "label": "Time to stand still"},
+        {"key": "relog.downed", "type": "boolean", "default": false, "label": "Allowed while down"}
+      ]
+    },
+    {
+      "label": "Screen",
+      "settings": [
+        {"key": "screen.title", "type": "text", "default": "", "max": 40, "label": "Title"},
+        {"key": "screen.logo", "type": "text", "default": "", "max": 200, "label": "Logo"},
+        {"key": "screen.size", "type": "number", "default": 100, "min": 80, "max": 130, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Size"},
+        {"key": "screen.opacity", "type": "number", "default": 82, "min": 30, "max": 100, "step": 2, "integer": true, "unit": "%", "player": true, "label": "Panel darkness"},
+        {"key": "screen.accent", "type": "colour", "default": "", "auto": true, "player": true, "label": "Colour"},
+        {"key": "screen.motion", "type": "boolean", "default": true, "player": true, "label": "Camera motion"},
+        {"key": "screen.privacy", "type": "boolean", "default": false, "player": true, "label": "Hide names and numbers"},
+        {"key": "screen.light", "type": "boolean", "default": false, "player": true, "label": "Light mode for slow computers"}
+      ]
+    },
+    {
+      "label": "Sound",
+      "settings": [
+        {"key": "sound.enabled", "type": "boolean", "default": true, "player": true, "label": "Sounds"},
+        {"key": "sound.volume", "type": "number", "default": 30, "min": 0, "max": 100, "step": 5, "integer": true, "unit": "%", "player": true, "label": "Volume"}
+      ]
+    }
+  ]
+}

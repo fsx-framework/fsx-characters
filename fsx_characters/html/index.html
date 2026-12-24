@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The character screen: one column on the left over the game, the row of
+     characters below, and the player's settings on the right. The column
+     shows a character, the identity form, the look or the places. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>fsx_characters</title>
+  <link rel="stylesheet" href="https://cfx-nui-fsx_lib/modules/style/kit/kit.css">
+  <link rel="stylesheet" href="./css/screen.css">
+  <link rel="stylesheet" href="./css/panel.css">
+  <link rel="stylesheet" href="./css/drawer.css">
+  <script type="importmap">
+    { "imports": { "fsx-lib/": "https://cfx-nui-fsx_lib/modules/style/kit/" } }
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main id="app" class="screen" hidden>
+    <div id="scene" class="scene"></div>
+    <div class="shade"></div>
+
+    <div class="column">
+      <header id="brand" class="brand" hidden>
+        <img id="logo" class="logo" alt="" hidden>
+        <span id="brand-title"></span>
+      </header>
+
+      <section id="waiting" class="pane" hidden>
+        <h1 class="headline" data-text="waiting.title"></h1>
+        <p class="lead" data-text="waiting.text"></p>
+        <div class="actions"><button id="again" class="act act-main" type="button" data-text="waiting.again"></button></div>
+      </section>
+
+      <section id="character" class="pane" aria-live="polite" hidden>
+        <p id="who-small" class="small"></p>
+        <h1 id="who" class="headline"></h1>
+        <p id="who-job" class="lead"></p>
+        <dl id="facts" class="facts"></dl>
+        <p id="legacy" class="notice" hidden><span data-text="select.legacy"></span> <button id="complete" class="link" type="button" data-text="select.complete"></button></p>
+        <div class="actions">
+          <button id="play" class="act act-main" type="button"></button>
+          <button id="remove" class="act" type="button" data-text="select.delete"></button>
+        </div>
+        <p id="keys" class="hint" data-text="select.keys"></p>
+      </section>
+
+      <form id="form" class="pane" novalidate autocomplete="off" hidden>
+        <h1 id="form-title" class="title"></h1>
+        <div class="fields scroll">
+          <div class="pair">
+            <label class="field"><span data-text="form.first"></span>
+              <input id="first" type="text" maxlength="32" autocomplete="off" spellcheck="false">
+              <small class="problem" data-for="firstName"></small></label>
+            <label class="field"><span data-text="form.last"></span>
+              <input id="last" type="text" maxlength="32" autocomplete="off" spellcheck="false">
+              <small class="problem" data-for="lastName"></small></label>
+          </div>
+          <div class="field"><span><b data-text="form.birth"></b><output id="age"></output></span>
+            <fsx-date-field id="birth"></fsx-date-field>
+            <small class="problem" data-for="birthDate"></small></div>
+          <div class="field"><span data-text="form.gender"></span>
+            <fsx-select id="gender" variant="segmented"></fsx-select>
+            <small class="problem" data-for="gender"></small></div>
+          <div id="nationality-field" class="field"><span data-text="form.nationality"></span>
+            <fsx-search-select id="nationality"></fsx-search-select>
+            <small class="problem" data-for="nationality"></small></div>
+          <label id="height-field" class="field"><span><b data-text="form.height"></b><output id="height-out"></output></span>
+            <input id="height" class="fsx-range" type="range" step="1">
+            <small class="problem" data-for="heightCm"></small></label>
+        </div>
+        <div class="actions">
+          <button id="submit" class="act act-main" type="submit"></button>
+          <button id="form-back" class="act" type="button" data-text="form.back"></button>
+        </div>
+      </form>
+
+      <section id="look" class="pane" hidden>
+        <h1 id="look-title" class="title"></h1>
+        <div id="rows" class="rows scroll"></div>
+        <div class="actions">
+          <button id="look-done" class="act act-main" type="button" data-text="look.done"></button>
+        </div>
+        <p class="hint"><span data-text="look.turn"></span> <button id="look-back" class="link" type="button" data-text="look.back"></button></p>
+      </section>
+
+      <section id="places" class="pane" hidden>
+        <h1 class="title" data-text="places.title"></h1>
+        <div id="place-list" class="places scroll" role="listbox"></div>
+        <div class="actions"><button id="go" class="act act-main" type="button" data-text="places.go"></button></div>
+        <p class="hint"><span id="time-left"></span> <button id="places-back" class="link" type="button" data-text="places.back"></button></p>
+      </section>
+
+      <p id="say" class="say" role="status"></p>
+    </div>
+
+    <div id="roster" class="roster" role="listbox" hidden></div>
+    <button id="settings-open" class="corner" type="button"></button>
+
+    <aside id="drawer" class="drawer" hidden>
+      <header class="drawer-head"><h2 class="title" data-text="drawer.title"></h2><button id="drawer-close" class="corner" type="button"></button></header>
+      <div id="drawer-body" class="drawer-body scroll"></div>
+      <footer class="drawer-foot"><button id="drawer-reset" class="act" type="button" data-text="drawer.reset"></button></footer>
+    </aside>
+
+    <div id="confirm" class="cover" hidden>
+      <form class="question" autocomplete="off">
+        <h2 id="confirm-title" class="title"></h2>
+        <label class="field"><span data-text="delete.text"></span>
+          <input id="confirm-name" type="text" maxlength="64" autocomplete="off" spellcheck="false"></label>
+        <div class="actions">
+          <button id="confirm-yes" class="act act-main" type="submit" data-text="delete.yes"></button>
+          <button id="confirm-no" class="act" type="button" data-text="delete.no"></button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <p id="welcome" class="welcome" hidden></p>
+</body>
+</html>
