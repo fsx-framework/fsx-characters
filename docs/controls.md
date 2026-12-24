@@ -19,7 +19,7 @@
 | Create one | New character, then Create |
 | Open the settings | The slider button at the top right |
 
-The camera glides to the character you choose. The one that was played last is chosen first.
+The screen goes to the place where the chosen character left. Characters without such a place stand together in one scene, and the camera glides between them. The one that was played last is chosen first.
 
 ## Create a character
 

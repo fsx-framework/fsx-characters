@@ -7,6 +7,7 @@ A place is where a character appears. A scene is where the characters stand whil
 - [Places for a job or a gang](#places-for-a-job-or-a-gang)
 - [Which place comes first](#which-place-comes-first)
 - [New characters](#new-characters)
+- [Where the characters stand](#where-the-characters-stand)
 - [Scenes in config.lua](#scenes-in-configlua)
 
 ## In the game
@@ -75,6 +76,21 @@ A character without a last place starts at `spawn.first` then.
 ## New characters
 
 They start at `spawn.first`. With `spawn.newcomers` set to `choose`, the player chooses. See the [settings](configuration.md#spawn).
+
+## Where the characters stand
+
+The chosen character stands at its last place, and the screen goes there with each choice. A character stands in the scene of `scene.name` when
+
+- it has not been played yet,
+- it left in the air, in deep water, or inside a home with its own routing bucket,
+- there is no room for the camera,
+- or the player uses the light mode.
+
+New characters are always made in the scene. To keep everybody in the scene, turn it off in `settings.cfg`:
+
+```cfg
+setr fsx:fsx_characters:scene.last "false"
+```
 
 ## Scenes in config.lua
 

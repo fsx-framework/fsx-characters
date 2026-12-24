@@ -61,9 +61,9 @@ local function card(id)
     end
 end
 
---- Draw the scene again, after a change of the settings.
+--- Draw the characters again, after a change of them or of the settings.
 function Main.redraw()
-    if Stage.on and not Stage.model() then Stage.show(cards, selected) end
+    if Stage.on and not Stage.model() then Follow.show({ cards = cards, selected = selected, fresh = true }) end
 end
 
 function on.open(d)
@@ -76,8 +76,8 @@ function on.open(d)
     for _, c in ipairs(cards) do
         if (c.lastPlayed or 0) > latest then selected, latest = c.characterId, c.lastPlayed or 0 end
     end
-    Stage.enter(d.scene)
-    Stage.show(cards, selected)
+    Follow.set(d.scene, d.last)
+    Follow.show({ cards = cards, selected = selected, fresh = true })
     Page.show('open', { cards = cards, slots = d.slots, locked = Config.cards.locked, form = d.form, error = d.error, selected = selected })
     Load.bright()
 end
@@ -86,8 +86,9 @@ function on.cards(d)
     cards = d.cards or {}
     if not card(selected) then selected = cards[1] and cards[1].characterId or nil end
     Page.send('cards', { cards = cards, slots = d.slots, selected = selected })
+    Follow.set(nil, d.last)
     -- The form keeps its person; it asks for the others when it closes.
-    if not Stage.model() then Stage.show(cards, selected) end
+    Main.redraw()
 end
 
 function on.result(d)
@@ -96,6 +97,7 @@ end
 
 function on.look(d)
     known, held = true, true
+    Follow.stop()
     LookScreen.finish(true)
     Stage.enter(d.scene)
     LookScreen.open(d)
@@ -103,6 +105,7 @@ end
 
 function on.places(d)
     known, held = true, true
+    Follow.stop()
     LookScreen.finish()
     Load.dark()
     Stage.leave()
@@ -114,6 +117,7 @@ end
 --- The player goes back to the characters.
 function on.leave()
     held = true
+    Follow.stop()
     Clothes.report(true)
     LookScreen.finish(true)
     Page.close()
@@ -126,6 +130,7 @@ end
 --- Everything of the screen is over and the player has their ped.
 local function finish()
     held = false
+    Follow.stop()
     Page.close()
     Flight.close()
     Stage.leave()
@@ -149,6 +154,7 @@ end
 
 function on.spawn(d)
     known, held, spawning = true, true, d.token
+    Follow.stop()
     LookScreen.finish()
     Page.close()
     Load.dark()
@@ -235,13 +241,13 @@ RegisterNUICallback('show', function(data, cb)
     cb({ ok = true })
     if type(data) ~= 'table' then return end
     CreateThread(function()
+        if not Stage.on then return end
         if type(data.gender) == 'string' then
             local model = Look.model(data.gender)
-            return Stage.single(model, not Provider.name() and Look.first(model) or nil)
+            return Follow.show({ selected = selected, model = model, look = not Provider.name() and Look.first(model) or nil })
         end
         selected = type(data.characterId) == 'string' and data.characterId or nil
-        local all = Config.scene.together and not Config.screen.light
-        if all and not Stage.model() then Stage.select(selected) else Stage.show(cards, selected) end
+        Follow.show({ cards = cards, selected = selected })
     end)
 end)
 

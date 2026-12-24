@@ -14,9 +14,10 @@ Config = {
         { id = 'rooftop', label = 'Rooftop', x = -75.1, y = -818.9, z = 326.18, heading = 340.0, hour = 21, weather = 'CLEAR' },
         { id = 'desert', label = 'Sandy Shores airfield', x = 1747.0, y = 3273.7, z = 41.13, heading = 105.0, hour = 6, weather = 'EXTRASUNNY' },
     },
-    -- `scene.gap`: metres between two characters. They stand closer where a
-    -- scene has no room.
-    scene = { name = 'airport', together = true, gap = 4.5, hour = -1, weather = 'SCENE' },
+    -- `scene.last`: the chosen character stands where it left the game; one
+    -- without a last place stands in the scene. `scene.gap`: metres between
+    -- two characters. They stand closer where a scene has no room.
+    scene = { name = 'airport', last = true, together = true, gap = 4.5, hour = -1, weather = 'SCENE' },
 
     -- How the characters of a scene stand: { dictionary, clip }, in turn.
     -- `female`: the dictionary for women, where it is another.

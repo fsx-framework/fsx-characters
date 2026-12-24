@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The chosen character stands where it left the game, once it was played with this version. `scene.last` turns this off.
+
 ## 0.1.0
 
 First version. Needs FSX Core 1.0 and fsx_lib 0.1.0 or newer.

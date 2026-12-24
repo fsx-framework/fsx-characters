@@ -109,9 +109,9 @@ function Chars.open(src)
     Chars.isolate(s)
     local cards, code = Cards.build(account)
     if not Chars.at(s, token) then return nil, 'PLAYING' end
-    s.cards = cards or { list = {}, byId = {} }
+    s.cards = cards or { list = {}, byId = {}, last = {} }
     Chars.send(s, 'open', {
-        cards = s.cards.list, slots = Checks.slots(src), form = form(), scene = Places.scene(), error = code,
+        cards = s.cards.list, last = s.cards.last, slots = Checks.slots(src), form = form(), scene = Places.scene(), error = code,
     })
     return true
 end
@@ -131,7 +131,7 @@ function Chars.refresh(s, quiet)
     if cards and s.phase == 'selecting' then
         s.cards = cards
         if quiet then return end
-        Chars.send(s, 'cards', { cards = cards.list, slots = Checks.slots(s.source) })
+        Chars.send(s, 'cards', { cards = cards.list, last = cards.last, slots = Checks.slots(s.source) })
     end
 end
 
@@ -146,7 +146,7 @@ end
 --- save that came too soon after another is tried once more. In a
 --- coroutine.
 function Chars.save(s, wait)
-    local actor = s.play.actor
+    local actor, id = s.play.actor, s.play.id
     local ped = GetPlayerPed(s.source)
     if not ped or ped == 0 or not DoesEntityExist(ped) then return nil, 'NO_PED' end
     local at = GetEntityCoords(ped)
@@ -160,6 +160,7 @@ function Chars.save(s, wait)
         Ops.pause(math.max(0, math.min(math.tointeger(err.retryAfterMs) or 5000, 5500)))
         ok, err = FSX.session.save(actor, input)
     end
+    if ok then Cards.stood(id, input.position, input.bucket) end
     return ok, err and err.code
 end
 

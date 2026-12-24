@@ -61,7 +61,7 @@ end)
 
 FSXOptions.onChange(function(changed)
     look()
-    if (changed['scene.together'] or changed['scene.gap'] or changed['screen.light']) and Main and Main.redraw then CreateThread(Main.redraw) end
+    if (changed['scene.last'] or changed['scene.together'] or changed['scene.gap'] or changed['screen.light']) and Main and Main.redraw then CreateThread(Main.redraw) end
 end)
 
 -- The player's own settings: { key, value } changes one, { key } goes back

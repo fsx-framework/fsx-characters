@@ -21,7 +21,7 @@ The character screen of FSX. Players choose or create a character and decide whe
 
 | | |
 |---|---|
-| **Choosing** | All characters in one scene, with a camera that glides from one to the next. Mouse or keyboard |
+| **Choosing** | Each character where it left the game, or all in one scene with a camera that glides between them. Mouse or keyboard |
 | **Creating** | Name, birth date, gender, nationality and height, checked on the server |
 | **Slots** | How many characters each player can have, for everyone or for one player |
 | **Look** | A body and an outfit, or the editor of your appearance script inside the scene |

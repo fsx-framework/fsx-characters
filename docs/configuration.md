@@ -42,8 +42,9 @@ setr fsx:fsx_characters:locked "screen.accent screen.size"
 
 | Setting | Default | Values | Meaning |
 |---|---|---|---|
+| `scene.last` | `true` | `true`, `false` | The chosen character stands [where it left](places.md#where-the-characters-stand). `false` keeps everybody in the scene |
 | `scene.name` | `airport` | an ID | The [scene](places.md#scenes-in-configlua) behind the characters: `airport`, `pier`, `rooftop`, `desert` or one of your own |
-| `scene.together` | `true` | `true`, `false` | All characters of a player together. `false` shows the chosen one only |
+| `scene.together` | `true` | `true`, `false` | The characters of a scene together. `false` shows the chosen one only |
 | `scene.gap` | `4.5` | 1–10 | Metres between two characters. They stand closer where a scene has no room |
 | `scene.hour` | `-1` | -1–23 | The hour the choosing player sees. `-1` uses the hour of the scene |
 | `scene.weather` | `SCENE` | `SCENE`, `EXTRASUNNY`, `CLEAR`, `CLOUDS`, `OVERCAST`, `FOGGY`, `RAIN`, `THUNDER`, `XMAS` | The weather the choosing player sees. `SCENE` uses that of the scene |

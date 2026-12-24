@@ -7,6 +7,9 @@ Stage = { on = false }
 local FOV = 34.0
 local STANDING = 1.0 -- metres from the ground to a ped's middle
 local CLOSE = 3.5 -- metres from the camera to the chosen character
+local TIGHTER = 2.4 -- the same in a small room
+local DROP = 3.5 -- metres to the ground, at most, at a last place
+local TURNS = { 0, 45, -45, 90, -90, 135, -135, 180 }
 local WIDEST = 9.0 -- metres from the camera to all of them
 local TIGHT = 1.15 -- metres between them where a scene has no room
 local scene
@@ -84,18 +87,18 @@ local function row(n)
 end
 
 --- See all characters, or the middle of the scene without one.
-local function overview()
+local function overview(cut)
     local low, high = 0.0, 0.0
     for i, entry in ipairs(peds) do
         low = i == 1 and entry.across or math.min(low, entry.across)
         high = i == 1 and entry.across or math.max(high, entry.across)
     end
     local distance = scene.distance or math.max(4.4, math.min(WIDEST, (high - low + 1.4) / (2 * halfWidth() * 0.58)))
-    Camera.to(facing(spot((low + high) / 2), scene.heading, distance, scene.height or 0.35, 0.0), false, Camera.SLOW)
+    Camera.to(facing(spot((low + high) / 2), scene.heading, distance, scene.height or 0.35, 0.0), cut == true, Camera.SLOW)
 end
 
 local function close(entry)
-    Camera.to(facing(GetEntityCoords(entry.ped), entry.heading, CLOSE, 0.2, -0.02), false, Camera.SLOW)
+    Camera.to(facing(GetEntityCoords(entry.ped), entry.heading, scene.close or CLOSE, 0.2, -0.02), false, Camera.SLOW)
 end
 
 --- The view of the look screen: `zoomed` goes from the whole body (0) to
@@ -103,7 +106,7 @@ end
 local function mirror()
     if not only then return end
     local at, z = GetEntityCoords(only.ped), zoomed
-    Camera.to(facing(at, only.heading, 3.7 - 2.75 * z, 0.15 + 0.5 * z, -0.03 + 0.68 * z))
+    Camera.to(facing(at, only.heading, (scene.close or CLOSE) + 0.2 - 2.75 * z * (scene.close or CLOSE) / CLOSE, 0.15 + 0.5 * z, -0.03 + 0.68 * z))
     SetEntityHeading(only.ped, only.heading + turned + 0.0)
 end
 
@@ -174,34 +177,88 @@ function Stage.guard()
     if math.abs(at.x - scene.x) + math.abs(at.y - scene.y) > 3.0 or IsEntityVisible(ped) then hide() end
 end
 
---- Go to scene `s` behind a dark screen.
+--- Make a last place ready: the character on the ground, turned so that the
+--- camera sees it. False when it was in the air, in deep water, or where
+--- the camera has no room.
+local function fit(stale)
+    local ground
+    Load.wait(function()
+        local found, z = GetGroundZFor_3dCoord(scene.x + 0.0, scene.y + 0.0, scene.z + 0.5, false)
+        ground = found and z or nil
+        return ground or stale()
+    end, 1500)
+    if not ground or stale() or scene.z - ground > DROP then return false end
+    scene.z = ground + STANDING
+    local wet, level = GetWaterHeight(scene.x + 0.0, scene.y + 0.0, scene.z + 1.0)
+    if (wet == true or wet == 1) and level > scene.z then return false end
+    for _, distance in ipairs({ CLOSE, TIGHTER }) do
+        for _, degrees in ipairs(TURNS) do
+            local heading = (scene.heading + degrees) % 360
+            local view = facing(scene, heading, distance * 1.25, 0.0, 0.0)
+            if clear(scene.x, scene.y, view.x, view.y, scene.z) then
+                scene.heading, scene.close, scene.distance = heading, distance, distance * 1.25
+                return true
+            end
+        end
+    end
+    return false
+end
+
+--- Go to scene `s` behind a dark screen, unless it is shown already. True
+--- there, false when `s.last` is no place to stand, nil when something newer
+--- took over.
 function Stage.enter(s)
-    if Stage.on or not s then return end
+    if not s then return nil end
+    local key = json.encode({ s.x, s.y, s.z, s.heading })
+    if Stage.on and scene.key == key then return true end
+    shown = shown + 1
+    local mine = shown
+    local function stale() return shown ~= mine end
     Load.dark()
+    if stale() then return nil end
+    empty()
     scene = { x = s.x, y = s.y, z = s.z, heading = s.heading, gap = s.gap, distance = s.distance, height = s.height }
     Stage.on, turned, zoomed = true, 0.0, 0.0
     hide()
+    ClearFocus()
     RequestCollisionAtCoord(scene.x + 0.0, scene.y + 0.0, scene.z + 0.0)
-    Load.wait(function() return HasCollisionLoadedAroundEntity(PlayerPedId()) end, Config.limits.ground)
-    local found, ground = GetGroundZFor_3dCoord(scene.x + 0.0, scene.y + 0.0, scene.z + 0.5, false)
-    if found and math.abs(ground + STANDING - scene.z) < 1.5 then scene.z = ground + STANDING end
+    Load.wait(function() return stale() or HasCollisionLoadedAroundEntity(PlayerPedId()) end, Config.limits.ground)
+    if stale() then return nil end
+    if s.last then
+        local good = fit(stale)
+        if stale() then return nil end
+        if not good then return false end
+    else
+        local found, ground = GetGroundZFor_3dCoord(scene.x + 0.0, scene.y + 0.0, scene.z + 0.5, false)
+        if found and math.abs(ground + STANDING - scene.z) < 1.5 then scene.z = ground + STANDING end
+    end
     local set = Config.scene
     sky = { hour = set.hour >= 0 and set.hour or s.hour or 12, weather = set.weather ~= 'SCENE' and set.weather or s.weather or 'EXTRASUNNY' }
     Camera.start(sky.hour, sky.weather)
-    overview()
+    overview(true)
+    scene.key = key
+    return true
 end
 
---- Show the characters of `cards`: all of them, or only `selected`.
-function Stage.show(cards, selected)
+--- What is being loaded is not wanted any more.
+function Stage.hurry() shown = shown + 1 end
+
+--- Whether exactly the characters of `list` stand there.
+function Stage.holds(list)
+    if only or #list ~= #peds then return false end
+    for i, c in ipairs(list) do
+        if peds[i].id ~= c.characterId then return false end
+    end
+    return true
+end
+
+--- Show the characters of `list`, with `selected` chosen.
+function Stage.show(list, selected)
     if not Stage.on then return end
     shown = shown + 1
     local mine = shown
     remove(only)
     only = nil
-    local list = {}
-    for _, c in ipairs(cards) do
-        if (Config.scene.together and not Config.screen.light) or c.characterId == selected then list[#list + 1] = c end
-    end
     local kept, before = {}, {}
     for _, entry in ipairs(peds) do
         remove(before[entry.id])

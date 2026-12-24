@@ -71,8 +71,16 @@ function Cards.wear(id, look)
     return true
 end
 
+--- Remember the place that was saved, for the screen. One in another routing
+--- bucket, such as the inside of a home, exists only there.
+function Cards.stood(id, at, bucket)
+    if not at or bucket ~= 0 then return DeleteResourceKvp('last:' .. id) end
+    SetResourceKvp('last:' .. id, json.encode({ x = at.x, y = at.y, z = at.z, heading = at.heading }))
+end
+
 function Cards.forget(id)
     DeleteResourceKvp('card:' .. id)
+    DeleteResourceKvp('last:' .. id)
     DeleteResourceKvp('look:' .. id)
 end
 
@@ -103,18 +111,19 @@ local function card(id, slot, displayName)
     }
 end
 
---- The characters of an account: `{ list, byId }`, or nil and a code. In a
---- coroutine.
+--- The characters of an account: `{ list, byId, last }`, or nil and a code.
+--- `last` has the last place of each, by ID. In a coroutine.
 function Cards.build(account)
     local found, err = FSX.character.list(account)
     if type(found) ~= 'table' then return nil, err and err.code or 'UNAVAILABLE' end
-    local out = { list = {}, byId = {} }
+    local out = { list = {}, byId = {}, last = {} }
     for _, c in ipairs(found) do
         local slot, id = math.tointeger(c.slot), Checks.characterId(c.characterId)
         if slot and id then
             local one = card(id, slot, tostring(c.displayName or ''))
             out.list[#out.list + 1] = one
             out.byId[id] = one
+            out.last[id] = Config.scene.last and Checks.point(read('last:' .. id)) or nil
         end
     end
     return out
