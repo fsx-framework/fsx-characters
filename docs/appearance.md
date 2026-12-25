@@ -8,7 +8,7 @@
 
 ## The look screen
 
-A new character chooses a body and one of the [outfits](#outfits) before it enters the world. The look is saved in the core, with the character.
+A new character has the body of its gender and chooses one of the [outfits](#outfits) before it enters the world. The look is saved in the core, with the character.
 
 `look.editor` set to `false` turns the choice off. Characters then wear the game's standard clothes until another script dresses them.
 
@@ -32,7 +32,7 @@ The character starts with the body of its gender, or with one from the list when
 
 The server checks the choice. Characters that exist keep their ped.
 
-The look screen of this package has the male and the female body only. Players choose other peds in the editor of an [appearance script](#connect-an-appearance-script).
+The look screen of this package has outfits only. Players choose another ped in the editor of an [appearance script](#connect-an-appearance-script).
 
 ## Outfits
 

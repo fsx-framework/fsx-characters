@@ -64,7 +64,7 @@ The command in step 4 of [Install](#install) creates that file. On a new server,
 ## Check that it works
 
 1. Join the server. Your characters stand in a scene at the airport. Without one, the screen offers to create the first.
-2. Create a character, choose its body and outfit and press Done. It appears at the airport.
+2. Create a character, choose its outfit and press Done. It appears at the airport.
 3. Walk a few steps, stop and type `/relog`. After five seconds you see your characters again.
 4. Press Play. "Last location" is the first place of the list.
 

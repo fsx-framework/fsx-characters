@@ -24,7 +24,7 @@ The character screen of FSX. Players choose or create a character and decide whe
 | **Choosing** | Each character where it left the game, or all in one scene with a camera that glides between them. Mouse or keyboard |
 | **Creating** | Name, birth date, gender, nationality and height, checked on the server |
 | **Slots** | How many characters each player can have, for everyone or for one player |
-| **Look** | A body and an outfit, or the editor of your appearance script inside the scene |
+| **Look** | An outfit, or the editor of your appearance script inside the scene |
 | **Places** | Last location, your places, places for a job or a gang, homes of other scripts |
 | **Deleting** | With the typed name. The core keeps the character, so an owner can bring it back |
 | **Going back** | `/relog` shows the characters again, without leaving the server |

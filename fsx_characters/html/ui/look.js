@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The look screen of a server without an appearance script: a body and one
-// of the outfits. The client script shows the choice in the scene.
+// The look screen of a server without an appearance script: one of the
+// outfits. The client script shows the choice in the scene.
 
 import { post } from 'fsx-lib/lib/nui.js';
 import { nameOf } from '../lib/cards.js';
@@ -8,31 +8,25 @@ import { T } from '../lib/texts.js';
 import { picks } from './controls.js';
 import { $, request, S, setBusy, showPane, sound } from './state.js';
 
-const L = { female: false, both: true, outfit: 1, outfits: { male: [], female: [] } };
+const L = { outfit: 1, outfits: [] };
 
-function set(change) {
-  Object.assign(L, change);
+function set(outfit) {
+  L.outfit = outfit;
   sound('tick');
-  post('choose', { female: L.female, outfit: L.outfit });
-  if ('female' in change) draw();
+  post('choose', { outfit });
 }
 
 function draw() {
-  const body = picks({
-    label: T('look.body'), value: L.female, change: (female) => set({ female, outfit: 1 }),
-    options: [{ value: true, label: T('form.female') }, { value: false, label: T('form.male') }],
-  });
-  const labels = L.outfits[L.female ? 'female' : 'male'] ?? [];
   const outfit = picks({
-    label: T('look.outfits'), value: L.outfit, change: (n) => set({ outfit: n }),
-    options: labels.map((label, i) => ({ value: i + 1, label })),
+    label: T('look.outfits'), value: L.outfit, change: set,
+    options: L.outfits.map((label, i) => ({ value: i + 1, label })),
   });
-  $('rows').replaceChildren(...(L.both ? [body] : []), ...(labels.length > 0 ? [outfit] : []));
+  $('rows').replaceChildren(...(L.outfits.length > 0 ? [outfit] : []));
 }
 
 export function openLook(message) {
   setBusy(null);
-  Object.assign(L, { female: message.female === true, both: message.both !== false, outfit: 1, outfits: message.outfits ?? {} });
+  Object.assign(L, { outfit: 1, outfits: Array.isArray(message.outfits) ? message.outfits : [] });
   $('look-title').textContent = T('look.title', { name: nameOf({ displayName: message.name }, S.settings.hidden) });
   draw();
   showPane('look');
@@ -72,7 +66,7 @@ function initTurning() {
 }
 
 export function initLook() {
-  $('look-done').addEventListener('click', () => request('look', { female: L.female, outfit: L.outfit }));
+  $('look-done').addEventListener('click', () => request('look', { outfit: L.outfit }));
   $('look-back').addEventListener('click', () => { if (!S.busy) post('lookBack', {}); });
   initTurning();
 }

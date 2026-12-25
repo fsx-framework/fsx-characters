@@ -90,7 +90,6 @@
   "problem.age": "From {min} to {max} years.",
   "problem.height": "From {min} to {max} cm.",
   "look.title": "Look of {name}",
-  "look.body": "Body",
   "look.done": "Done",
   "look.back": "Back to the characters",
   "look.turn": "Drag to turn, scroll to come closer",

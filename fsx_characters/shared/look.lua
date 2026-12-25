@@ -73,6 +73,19 @@ function Look.model(gender)
     return Provider.name() and Look.peds()[1] or own
 end
 
+--- What a new character of a gender can choose from in an editor: the body of
+--- the gender, not the other one, and what the owner added.
+function Look.choices(gender)
+    local peds = Look.peds()
+    if peds == 'all' then return peds end
+    local M, own, out = Config.models, Look.model(gender), {}
+    local other = own == M.male and M.female or M.male
+    for _, name in ipairs(peds) do
+        if name ~= other then out[#out + 1] = name end
+    end
+    return out
+end
+
 --- A checked copy of a look, or nil when it is none.
 function Look.clean(raw)
     if type(raw) ~= 'table' or not Look.known(raw.model) then return nil end

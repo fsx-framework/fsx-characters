@@ -44,7 +44,7 @@ Config = {
         'Korean', 'Mexican', 'Nigerian', 'Polish', 'Portuguese', 'Russian', 'Spanish', 'Swedish', 'Turkish',
     },
 
-    -- The look: `editor` lets a new character choose a body and an outfit. An
+    -- The look: `editor` lets a new character choose an outfit. An
     -- appearance script opens its own creation instead (docs/appearance.md).
     -- `keepClothes` lets a character come back in the clothes it left in.
     look = { editor = true, keepClothes = true },

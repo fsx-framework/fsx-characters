@@ -34,7 +34,7 @@
         {"key": "form.nationality", "type": "boolean", "default": true, "label": "Ask for the nationality"},
         {"key": "form.nationalityRequired", "type": "boolean", "default": true, "label": "The nationality must be chosen"},
         {"key": "form.height", "type": "boolean", "default": true, "label": "Ask for the height"},
-        {"key": "look.editor", "type": "boolean", "default": true, "label": "New characters choose a body and an outfit"},
+        {"key": "look.editor", "type": "boolean", "default": true, "label": "New characters choose an outfit"},
         {"key": "look.keepClothes", "type": "boolean", "default": true, "label": "Come back in the same clothes"}
       ]
     },

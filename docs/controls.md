@@ -33,7 +33,7 @@ A character that was made without a birth date and gender shows Complete. That w
 
 | What | How |
 |---|---|
-| Body and outfit | Click one |
+| Outfit | Click one |
 | Turn the character | Drag beside the panel |
 | Come closer | Scroll |
 | Save | Done |

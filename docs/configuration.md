@@ -74,7 +74,7 @@ What the screen shows of a character. The name always shows.
 | `form.nationality` | `true` | `true`, `false` | Ask for the nationality |
 | `form.nationalityRequired` | `true` | `true`, `false` | A character cannot be made without a nationality. `false` lets players skip it |
 | `form.height` | `true` | `true`, `false` | Ask for the height |
-| `look.editor` | `true` | `true`, `false` | New characters choose [a body and an outfit](appearance.md#the-look-screen). Not used while an appearance script runs |
+| `look.editor` | `true` | `true`, `false` | New characters choose [an outfit](appearance.md#the-look-screen). Not used while an appearance script runs |
 | `look.keepClothes` | `true` | `true`, `false` | Characters come back in [the clothes they left in](appearance.md#clothes-a-character-left-in) |
 
 The ages must be inside `min_age` and `max_age` of `[identity.profile]` in `fsx.toml`.

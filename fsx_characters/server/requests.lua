@@ -126,7 +126,7 @@ end)
 
 on('look', 'looking', function(s, payload)
     if s.play.editor then return Play.lookMade(s) end
-    Play.lookDone(s, payload.female == true, payload.outfit)
+    Play.lookDone(s, payload.outfit)
 end)
 
 on('pick', 'placing', function(s, payload)

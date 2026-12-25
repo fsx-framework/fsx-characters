@@ -90,7 +90,6 @@
   "problem.age": "De {min} a {max} años.",
   "problem.height": "De {min} a {max} cm.",
   "look.title": "Aspecto de {name}",
-  "look.body": "Cuerpo",
   "look.done": "Listo",
   "look.back": "Volver a los personajes",
   "look.turn": "Arrastra para girar, usa la rueda para acercarte",

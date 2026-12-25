@@ -59,13 +59,13 @@ function Play.enter(s, actor, id, isNew)
 end
 
 --- Let the player make a look: in the editor of the appearance script, or
---- here with a body and an outfit.
+--- here with an outfit.
 function Play.look(s)
     Chars.step(s, 'looking')
     local c, editor = s.play.character, Provider.scene()
     if editor then
         Play.listen(editor)
-        Provider.call('limitBodies', s.source, Look.peds())
+        Provider.call('limitBodies', s.source, Look.choices(c.gender))
     end
     s.play.editor = editor
     Chars.send(s, 'look', { name = c.displayName, model = Look.model(c.gender), scene = Places.scene(), editor = editor ~= nil })
@@ -105,9 +105,9 @@ AddEventHandler('onResourceStop', function(name)
     end
 end)
 
---- The player chose body `female`, if it is allowed, and outfit `n`. In a coroutine.
-function Play.lookDone(s, female, n)
-    local look, token = Look.first(Look.model(female and 'female' or 'male'), n), s.token
+--- The player chose outfit `n`. In a coroutine.
+function Play.lookDone(s, n)
+    local look, token = Look.first(Look.model(s.play.character.gender), n), s.token
     local ok, code = Looks.save(s, look)
     if not Chars.at(s, token) then return end
     if not ok then return Chars.result(s, 'look', false, code) end
