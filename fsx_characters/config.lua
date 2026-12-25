@@ -49,11 +49,11 @@ Config = {
     -- `keepClothes` lets a character come back in the clothes it left in.
     look = { editor = true, keepClothes = true },
     models = { male = 'mp_m_freemode_01', female = 'mp_f_freemode_01' },
-    -- The peds a new character can be: 'all', or a list of names. Only male
-    -- and female:
-    --   peds = { 'mp_m_freemode_01', 'mp_f_freemode_01' },
+    -- The peds a new character can be: the one of its gender, and what you add
+    -- to the list. Every ped of the game, for both genders:
+    --   peds = 'all',
     -- Others than these two need an appearance script (docs/appearance.md).
-    peds = 'all',
+    peds = { 'mp_m_freemode_01', 'mp_f_freemode_01' },
 
     -- The outfits of a new character. Numbers are component = { drawable,
     -- texture }: 3 arms, 4 legs, 6 shoes, 8 undershirt, 11 top.

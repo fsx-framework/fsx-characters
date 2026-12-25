@@ -151,7 +151,7 @@ These are not in `settings.cfg`. An update replaces the file, so note your chang
 | `numbers` | citizen ID, phone | Which `[identity.numbers.<kind>]` of `fsx.toml` a card shows, and their names |
 | `nationalities` | 26 | The list in the form |
 | `form.heightMin`, `form.heightMax`, `form.heightDefault` | 140, 210, 175 | Heights in centimetres. The core allows 120 to 220 |
-| `peds` | `'all'` | [Peds](appearance.md#allowed-peds) a new character can be |
+| `peds` | male and female | [Peds](appearance.md#allowed-peds) a new character can be |
 | `outfits` | four for each body | [Outfits](appearance.md#outfits) of new characters |
 | `relog.command`, `relog.aliases` | `relog`, `logout` | The commands that go back to the characters |
 | `admin` | `charadmin` | The command of the [owner's menu](places.md#in-the-game). `false`: none |

@@ -16,17 +16,16 @@ For parents, face, hair, tattoos and shops, add an [appearance script](#connect-
 
 ## Allowed peds
 
-A new character can be every ped of the game. To allow only some, list them in `config.lua`:
+A new character is the male or the female character of GTA Online, as its gender says. To allow other peds, add them to the list in `config.lua`:
 
 ```lua
--- only the male and the female character of GTA Online
-Config.peds = { 'mp_m_freemode_01', 'mp_f_freemode_01' }
+Config.peds = { 'mp_m_freemode_01', 'mp_f_freemode_01', 'a_c_cat_01' }
 ```
 
 | `peds` | A new character can be |
 |---|---|
-| `'all'` | Every ped of the game. The default |
-| A list of names | Only these |
+| A list of names | The character of its gender, or one of the others in the list. The default has the male and the female character only, so there is nothing to choose |
+| `'all'` | Every ped of the game, for both genders |
 
 The character starts with the body of its gender, or with one from the list when that body is not allowed. With a single ped in the list, players choose no body.
 
