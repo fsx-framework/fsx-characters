@@ -79,6 +79,7 @@ The character screen of FSX. Players choose or create a character and decide whe
 |---|---|
 | `fsx_characters/` | The resource to install |
 | `fsx_characters/settings.example.cfg` | Every setting, ready to copy |
+| `setup/` | Ages, numbers and the start of new characters for `fsx.toml`, ready to copy |
 | `docs/` | The guides |
 
 ## Contributing and security

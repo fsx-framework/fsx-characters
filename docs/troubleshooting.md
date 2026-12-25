@@ -26,7 +26,7 @@ Look at the server console first. Lines of the package start with `[fsx_characte
 | "This age is not allowed." | `form.minAge` and `form.maxAge` must be inside `min_age` and `max_age` of `[identity.profile]` in `fsx.toml` |
 | "The server does not accept this." | The core refused the identity. Its rules are in `[identity.profile]` |
 | "The server has not answered yet." | The core did not answer in time. The request is not lost: what came of it is asked again with the next one. A character is never made twice |
-| No Citizen ID or phone number | Add `[identity.numbers.citizen]` and `[identity.numbers.phone]` to `fsx.toml`, or change `numbers` in [`config.lua`](configuration.md#configlua) |
+| No Citizen ID or phone number | Add `[identity.numbers.citizen]` and `[identity.numbers.phone]` to `fsx.toml`, as in [`setup/characters.toml`](../setup/characters.toml), or change `numbers` in [`config.lua`](configuration.md#configlua) |
 | No job or time played | They show after the character was played once with this package |
 | A player deleted a character by mistake | Stop the core and use `fsx-server characters restore`. See the [core's guide](https://github.com/fsx-framework/fsx-core/blob/main/docs/operations.md) |
 | "You already have as many characters as you can have." | Raise `characters.slots`, or give this player a number of their own. See [Character slots](installation.md#character-slots) |

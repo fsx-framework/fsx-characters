@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+# Ages, numbers and the start of new characters for the core. Copy this into
+# your fsx.toml, below everything else, and change what you like. A table may
+# be in fsx.toml only once: leave out those you have already.
+#
+# Everything else about characters is set in settings.cfg.
+# docs/configuration.md lists both.
+
+# The ages the core allows. form.minAge and form.maxAge in settings.cfg must
+# be inside them.
+[identity.profile]
+required = false
+min_age = 18
+max_age = 100
+
+# The numbers on a character's card. # is a digit, A a capital letter.
+[identity.numbers.citizen]
+pattern = "AAA#####"
+
+[identity.numbers.phone]
+pattern = "555-####"
+
+# What a new character starts with. The items must be in fsx.toml too.
+# [identity.starter]
+# items = { water = 2, bread = 2 }

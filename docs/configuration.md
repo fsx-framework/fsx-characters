@@ -6,6 +6,7 @@
 - [Colours](#colours)
 - [Texts and languages](#texts-and-languages)
 - [config.lua](#configlua)
+- [What the core decides](#what-the-core-decides)
 
 ## Change a setting
 
@@ -77,7 +78,7 @@ What the screen shows of a character. The name always shows.
 | `look.editor` | `true` | `true`, `false` | New characters choose [an outfit](appearance.md#the-look-screen). Not used while an appearance script runs |
 | `look.keepClothes` | `true` | `true`, `false` | Characters come back in [the clothes they left in](appearance.md#clothes-a-character-left-in) |
 
-The ages must be inside `min_age` and `max_age` of `[identity.profile]` in `fsx.toml`.
+The ages must be inside [those of the core](#what-the-core-decides).
 
 ### Spawn
 
@@ -169,3 +170,20 @@ These are not in `settings.cfg`. An update replaces the file, so note your chang
 | `limits.model`, `limits.ground` | 8000, 6000 | The longest wait for a model and for the ground of a place |
 | `limits.placed` | 20000 | After this time the character counts as placed |
 | `fadeMs` | 500 | How long a fade takes |
+
+## What the core decides
+
+The core keeps the characters, so these are in `fsx.toml`. They count for other character scripts as well. [`setup/characters.toml`](../setup/characters.toml) has them ready to copy.
+
+| What | In `fsx.toml` | In this package |
+|---|---|---|
+| Youngest and oldest age | `min_age`, `max_age` of `[identity.profile]` | `form.minAge` and `form.maxAge` must be inside them |
+| Citizen ID, phone and other numbers | `[identity.numbers.<kind>]` | `numbers` in [`config.lua`](#configlua): which ones a card shows |
+| Items and money of a new character | `[identity.starter]` | |
+| The jobs and gangs on a card | `[groups.<id>]` | `groups` of a [place](places.md) uses the same names |
+
+Check the file after a change, then restart the core:
+
+```sh
+fsx-server check --config fsx.toml
+```
