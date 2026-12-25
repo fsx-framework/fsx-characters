@@ -127,6 +127,7 @@
   "error.BAD_AGE": "This age is not allowed.",
   "error.BAD_GENDER": "Choose a gender.",
   "error.BAD_NATIONALITY": "The nationality is not valid.",
+  "error.NO_NATIONALITY": "Choose a nationality.",
   "error.BAD_HEIGHT": "This height is not allowed.",
   "error.INVALID_ARGUMENT": "The server does not accept this.",
   "error.NOT_CONFIRMED": "The name does not match.",

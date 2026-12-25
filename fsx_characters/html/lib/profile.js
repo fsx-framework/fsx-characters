@@ -28,7 +28,7 @@ export function rulesOf(raw) {
     minAge, maxAge: Math.max(minAge, whole(r.maxAge, 100, 0, 150)),
     height: r.height !== false, heightMin, heightMax,
     heightDefault: Math.min(heightMax, Math.max(heightMin, whole(r.heightDefault, 175, 120, 220))),
-    nationality: r.nationality !== false,
+    nationality: r.nationality !== false, nationalityRequired: r.nationalityRequired === true,
     nationalities: Array.isArray(r.nationalities) ? r.nationalities.filter((n) => typeof n === 'string') : [],
   });
 }
@@ -60,6 +60,7 @@ export function checkProfile(form, rules) {
   else if (age === null || age < rules.minAge || age > rules.maxAge) problems.birthDate = 'age';
   if (!GENDERS.includes(form.gender)) problems.gender = 'choose';
   const profile = { firstName, lastName, birthDate: form.birthDate, gender: form.gender };
+  if (rules.nationality && rules.nationalityRequired && !form.nationality) problems.nationality = 'choose';
   if (rules.nationality && form.nationality) profile.nationality = form.nationality;
   if (rules.height) {
     const height = Number(form.heightCm);

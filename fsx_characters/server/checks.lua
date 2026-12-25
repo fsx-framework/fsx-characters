@@ -64,6 +64,12 @@ function Checks.age(birth, today)
     return today.y - birth.y - (had and 0 or 1)
 end
 
+--- Whether a character must have a nationality. Never without a list.
+function Checks.needsNationality()
+    local F, list = Config.form, Config.nationalities
+    return F.nationality and F.nationalityRequired and type(list) == 'table' and #list > 0
+end
+
 --- A clean identity for the core, or nil and a reason the page can show.
 function Checks.profile(p, today)
     if type(p) ~= 'table' then return nil, 'BAD_PROFILE' end
@@ -83,6 +89,8 @@ function Checks.profile(p, today)
         local n = count(nat)
         if not n or n < 1 or n > 48 or nat:match('%c') then return nil, 'BAD_NATIONALITY' end
         out.nationality = nat
+    elseif Checks.needsNationality() then
+        return nil, 'NO_NATIONALITY'
     end
     if F.height and p.heightCm ~= nil then
         local h = type(p.heightCm) == 'number' and math.tointeger(p.heightCm)

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The chosen character stands where it left the game, once it was played with this version. `scene.last` turns this off.
+- **Nationality:** a new character needs one. `form.nationalityRequired` makes it optional again.
 
 ## 0.1.0
 

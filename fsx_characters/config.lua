@@ -37,7 +37,7 @@ Config = {
 
     -- The identity form. Ages must be inside those of [identity.profile] in
     -- fsx.toml.
-    form = { minAge = 18, maxAge = 100, nationality = true, height = true, heightMin = 140, heightMax = 210, heightDefault = 175 },
+    form = { minAge = 18, maxAge = 100, nationality = true, nationalityRequired = true, height = true, heightMin = 140, heightMax = 210, heightDefault = 175 },
     nationalities = {
         'American', 'Argentinian', 'Australian', 'Brazilian', 'British', 'Canadian', 'Chinese', 'Colombian',
         'Dutch', 'Filipino', 'French', 'German', 'Indian', 'Irish', 'Italian', 'Jamaican', 'Japanese',

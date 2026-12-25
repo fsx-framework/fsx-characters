@@ -32,6 +32,7 @@
         {"key": "form.minAge", "type": "number", "default": 18, "min": 0, "max": 150, "step": 1, "integer": true, "label": "Youngest age"},
         {"key": "form.maxAge", "type": "number", "default": 100, "min": 0, "max": 150, "step": 1, "integer": true, "label": "Oldest age"},
         {"key": "form.nationality", "type": "boolean", "default": true, "label": "Ask for the nationality"},
+        {"key": "form.nationalityRequired", "type": "boolean", "default": true, "label": "The nationality must be chosen"},
         {"key": "form.height", "type": "boolean", "default": true, "label": "Ask for the height"},
         {"key": "look.editor", "type": "boolean", "default": true, "label": "New characters choose a body and an outfit"},
         {"key": "look.keepClothes", "type": "boolean", "default": true, "label": "Come back in the same clothes"}

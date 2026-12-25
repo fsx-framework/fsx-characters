@@ -72,6 +72,7 @@ What the screen shows of a character. The name always shows.
 | `form.minAge` | `18` | 0–150 | Youngest age of a new character |
 | `form.maxAge` | `100` | 0–150 | Oldest age |
 | `form.nationality` | `true` | `true`, `false` | Ask for the nationality |
+| `form.nationalityRequired` | `true` | `true`, `false` | A character cannot be made without a nationality. `false` lets players skip it |
 | `form.height` | `true` | `true`, `false` | Ask for the height |
 | `look.editor` | `true` | `true`, `false` | New characters choose [a body and an outfit](appearance.md#the-look-screen). Not used while an appearance script runs |
 | `look.keepClothes` | `true` | `true`, `false` | Characters come back in [the clothes they left in](appearance.md#clothes-a-character-left-in) |

@@ -93,7 +93,7 @@ local function form()
     return {
         minAge = F.minAge, maxAge = math.max(F.minAge, F.maxAge), today = Checks.iso(Checks.today()),
         height = F.height, heightMin = F.heightMin, heightMax = F.heightMax, heightDefault = F.heightDefault,
-        nationality = F.nationality, nationalities = Config.nationalities,
+        nationality = F.nationality, nationalityRequired = Checks.needsNationality(), nationalities = Config.nationalities,
     }
 end
 

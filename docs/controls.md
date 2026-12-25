@@ -25,7 +25,7 @@ The screen goes to the place where the chosen character left. Characters without
 
 ![The form for a new character](images/create.jpg)
 
-First name, last name, birth date and gender are needed. Nationality and height are asked for when the [settings](configuration.md#characters) say so. The person in the scene follows the gender.
+First name, last name, birth date and gender are needed, and the nationality unless the [settings](configuration.md#characters) make it optional. They can also turn the nationality and the height off. The person in the scene follows the gender.
 
 A character that was made without a birth date and gender shows Complete. That works once.
 

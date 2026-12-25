@@ -112,6 +112,9 @@ export function initForm() {
     check();
     if (!owner) post('show', { gender: event.detail.value });
   });
-  $('nationality').addEventListener('change', (event) => { nationality = event.detail.value; });
+  $('nationality').addEventListener('change', (event) => {
+    nationality = event.detail.value;
+    check();
+  });
   $('height').addEventListener('input', numbers);
 }
